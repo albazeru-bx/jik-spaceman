@@ -1,0 +1,569 @@
+/* ===================================================================
+   JIKK SPACEMAN — design tokens
+=================================================================== */
+:root{
+  --bg-void:      #05060f;
+  --bg-panel:     #10122a;
+  --bg-panel-2:   #171a3d;
+  --bg-tile:      #1b1e46;
+  --line:         rgba(148, 156, 255, 0.14);
+  --line-strong:  rgba(148, 156, 255, 0.28);
+
+  --cyan:         #4cf3ff;
+  --cyan-dim:     #1c8fa8;
+  --magenta:      #ff3d7f;
+  --gold:         #ffc857;
+
+  --text-hi:      #eef0ff;
+  --text-mid:     #b7bce0;
+  --text-low:     #7a7fac;
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body:    'Space Grotesk', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+
+  --shadow-panel: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ color-scheme: dark; }
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-void);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ambient full-page starfield, purely decorative */
+.ambient-stars{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.55), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 30% 85%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(1.5px 1.5px at 45% 40%, rgba(255,255,255,0.45), transparent),
+    radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(255,255,255,0.3), transparent);
+  background-repeat: repeat;
+  background-size: 600px 600px;
+  opacity: 0.7;
+}
+
+.ambient-stars::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% -10%, rgba(76,243,255,0.08), transparent 55%),
+              radial-gradient(ellipse at 90% 110%, rgba(255,61,127,0.07), transparent 50%);
+}
+
+a{ color: var(--cyan); }
+
+button{ font-family: inherit; }
+
+/* ===================================================================
+   TOPBAR
+=================================================================== */
+.topbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 28px clamp(16px, 4vw, 48px) 12px;
+}
+
+.brand-mark{
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: clamp(20px, 3.4vw, 30px);
+  line-height: 1;
+}
+.brand-jikk{ color: var(--text-hi); }
+.brand-spaceman{
+  color: var(--cyan);
+  margin-left: 0.35em;
+  text-shadow: 0 0 18px rgba(76,243,255,0.55);
+}
+
+.brand-tag{
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--text-low);
+  letter-spacing: 0.02em;
+}
+
+.wallet{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet-figures{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 8px 18px;
+  min-width: 128px;
+}
+.wallet-label{
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-low);
+}
+.wallet-amount{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-btn{
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  color: var(--text-hi);
+  border-radius: var(--radius-m);
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.icon-btn:hover{ border-color: var(--line-strong); }
+.icon-btn:active{ transform: scale(0.94); }
+
+.ghost-btn{
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--text-mid);
+  border-radius: var(--radius-m);
+  padding: 0 16px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.ghost-btn:hover{
+  color: var(--text-hi);
+  border-color: var(--cyan);
+  background: rgba(76,243,255,0.06);
+}
+
+/* ===================================================================
+   TABS
+=================================================================== */
+.game-tabs{
+  display: flex;
+  gap: 10px;
+  padding: 8px clamp(16px, 4vw, 48px) 0;
+}
+
+.tab-btn{
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-mid);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+.tab-icon{ font-size: 15px; }
+
+.tab-btn:hover{ border-color: var(--line-strong); color: var(--text-hi); }
+
+.tab-btn.is-active{
+  background: linear-gradient(135deg, rgba(76,243,255,0.16), rgba(76,243,255,0.04));
+  border-color: var(--cyan);
+  color: var(--text-hi);
+  box-shadow: 0 0 0 1px rgba(76,243,255,0.15) inset;
+}
+
+/* ===================================================================
+   LAYOUT
+=================================================================== */
+main{
+  padding: 22px clamp(16px, 4vw, 48px) 40px;
+}
+
+.game-panel{ display: none; }
+.game-panel.is-active{
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 880px){
+  .game-panel.is-active{ grid-template-columns: 1fr; }
+}
+
+/* ---------- game stage (spaceman) ---------- */
+.game-stage{
+  position: relative;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(76,243,255,0.09), transparent 55%),
+    linear-gradient(180deg, var(--bg-panel), #0a0c22 80%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+  min-height: 420px;
+  height: clamp(360px, 52vh, 520px);
+}
+
+#spaceman-canvas{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.multiplier-readout{
+  position: absolute;
+  top: 26px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.mult-value{
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(38px, 6vw, 58px);
+  color: var(--text-hi);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 26px rgba(76,243,255,0.35);
+  transition: color 0.2s ease;
+}
+.mult-value small{ font-size: 0.5em; font-weight: 500; color: var(--text-mid); }
+.mult-value.is-winning{ color: var(--cyan); }
+.mult-value.is-crashed{ color: var(--magenta); text-shadow: 0 0 26px rgba(255,61,127,0.5); }
+.mult-value.is-cashed{ color: var(--gold); text-shadow: 0 0 26px rgba(255,200,87,0.45); }
+
+.mult-status{
+  font-size: 13px;
+  color: var(--text-mid);
+  letter-spacing: 0.01em;
+}
+
+.crash-flash{
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,61,127,0.55), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.crash-flash.is-active{
+  animation: flash-pulse 0.55s ease-out;
+}
+@keyframes flash-pulse{
+  0%{ opacity: 0.9; }
+  100%{ opacity: 0; }
+}
+
+.game-stage.is-shaking{ animation: shake 0.4s ease; }
+@keyframes shake{
+  10%, 90%{ transform: translateX(-2px); }
+  20%, 80%{ transform: translateX(4px); }
+  30%, 50%, 70%{ transform: translateX(-7px); }
+  40%, 60%{ transform: translateX(7px); }
+}
+
+/* ---------- controls panel (shared) ---------- */
+.controls-panel{
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-panel);
+}
+
+.control-group{ display: flex; flex-direction: column; gap: 8px; }
+.control-group label{
+  font-size: 12.5px;
+  color: var(--text-mid);
+  font-weight: 500;
+}
+.label-optional{ color: var(--text-low); font-weight: 400; }
+
+.stepper{
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--bg-panel-2);
+}
+.stepper input{
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-hi);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  text-align: center;
+  padding: 12px 4px;
+  font-variant-numeric: tabular-nums;
+}
+.stepper input:focus{ outline: none; }
+.step-btn{
+  background: transparent;
+  border: none;
+  color: var(--text-mid);
+  width: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.step-btn:hover{ background: rgba(76,243,255,0.08); color: var(--cyan); }
+
+.quick-bets{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.quick-bets button{
+  background: var(--bg-panel-2);
+  border: 1px solid var(--line);
+  color: var(--text-mid);
+  border-radius: var(--radius-s);
+  padding: 7px 0;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.quick-bets button:hover{ border-color: var(--cyan); color: var(--text-hi); }
+
+.auto-input{
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg-panel-2);
+  padding: 0 14px;
+}
+.auto-input input{
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-hi);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  padding: 12px 0;
+}
+.auto-input input:focus{ outline: none; }
+.auto-input input::placeholder{ color: var(--text-low); }
+.auto-suffix{ color: var(--text-low); font-family: var(--font-mono); }
+
+select#mines-count{
+  background: var(--bg-panel-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text-hi);
+  border-radius: var(--radius-m);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.primary-btn{
+  border: none;
+  border-radius: var(--radius-m);
+  background: linear-gradient(135deg, var(--cyan), #2ea9c4);
+  color: #04121a;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: 0.01em;
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 10px 26px rgba(76,243,255,0.22);
+}
+.primary-btn:hover:not(:disabled){ filter: brightness(1.08); }
+.primary-btn:active:not(:disabled){ transform: scale(0.98); }
+.primary-btn:disabled{ opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+.primary-btn.is-live{
+  background: linear-gradient(135deg, var(--gold), #d99a2b);
+  box-shadow: 0 10px 26px rgba(255,200,87,0.25);
+}
+.primary-btn.is-danger{
+  background: linear-gradient(135deg, var(--magenta), #b8205a);
+  color: #2a0512;
+  box-shadow: 0 10px 26px rgba(255,61,127,0.22);
+}
+
+.hint{
+  margin: -6px 0 0;
+  min-height: 16px;
+  font-size: 12.5px;
+  color: var(--text-low);
+}
+.hint.is-error{ color: var(--magenta); }
+.hint.is-success{ color: var(--gold); }
+
+.payout-preview{
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: center;
+  background: rgba(255,200,87,0.08);
+  border: 1px solid rgba(255,200,87,0.3);
+  border-radius: var(--radius-m);
+  padding: 10px;
+  font-size: 12.5px;
+  color: var(--text-mid);
+}
+.payout-preview strong{
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.history-block{ display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.history-label{ font-size: 12px; color: var(--text-low); }
+.history-strip{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.history-chip{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-mid);
+  background: var(--bg-panel-2);
+}
+.history-chip.win{ color: var(--gold); border-color: rgba(255,200,87,0.35); }
+.history-chip.loss{ color: var(--magenta); border-color: rgba(255,61,127,0.3); }
+
+/* ===================================================================
+   MINES GAME
+=================================================================== */
+.mines-stage{
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: auto;
+  min-height: 0;
+}
+
+.mines-readout{ display: flex; flex-direction: column; gap: 2px; }
+
+.mines-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.mine-tile{
+  aspect-ratio: 1;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(160deg, var(--bg-tile), #12143a);
+  cursor: pointer;
+  font-size: clamp(16px, 3.2vw, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.mine-tile:hover:not(:disabled){
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.mine-tile:disabled{ cursor: default; }
+
+.mine-tile.is-safe{
+  background: linear-gradient(160deg, rgba(76,243,255,0.18), rgba(76,243,255,0.05));
+  border-color: var(--cyan);
+  color: var(--cyan);
+  animation: pop-in 0.22s ease;
+}
+.mine-tile.is-mine{
+  background: linear-gradient(160deg, rgba(255,61,127,0.25), rgba(255,61,127,0.06));
+  border-color: var(--magenta);
+  color: var(--magenta);
+  animation: pop-in 0.22s ease;
+}
+.mine-tile.is-mine-revealed{
+  background: linear-gradient(160deg, rgba(255,61,127,0.12), transparent);
+  border-color: rgba(255,61,127,0.3);
+  color: rgba(255,61,127,0.6);
+}
+@keyframes pop-in{
+  0%{ transform: scale(0.7); opacity: 0.4; }
+  100%{ transform: scale(1); opacity: 1; }
+}
+
+/* ===================================================================
+   FOOTER
+=================================================================== */
+footer{
+  padding: 18px clamp(16px, 4vw, 48px) 36px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+footer p{
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: var(--text-low);
+  max-width: 760px;
+  line-height: 1.5;
+}
+
+/* ===================================================================
+   ACCESSIBILITY / FOCUS
+=================================================================== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

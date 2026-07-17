@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jikk Spaceman — Cosmic Credit Arcade</title>
+<meta name="description" content="Jikk Spaceman: a free credit-only arcade with a rocket crash game and an asteroid-field risk game. No real money involved.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient-stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <span class="brand-jikk">JIKK</span><span class="brand-spaceman">SPACEMAN</span>
+    </div>
+    <p class="brand-tag">Play-credit arcade · nothing here is real money</p>
+  </div>
+
+  <div class="wallet" role="status" aria-live="polite">
+    <div class="wallet-figures">
+      <span class="wallet-label">Credits</span>
+      <span class="wallet-amount"><span id="balance-amount">1,000</span></span>
+    </div>
+    <button id="btn-mute" class="icon-btn" type="button" aria-pressed="false" title="Toggle sound">
+      <span id="mute-icon">🔊</span>
+    </button>
+    <button id="btn-reset-credits" class="ghost-btn" type="button">Reset credits</button>
+  </div>
+</header>
+
+<nav class="game-tabs" role="tablist" aria-label="Choose a game">
+  <button class="tab-btn is-active" id="tab-spaceman" role="tab" aria-selected="true" aria-controls="game-spaceman" data-game="spaceman" type="button">
+    <span class="tab-icon">🚀</span> Spaceman
+  </button>
+  <button class="tab-btn" id="tab-mines" role="tab" aria-selected="false" aria-controls="game-mines" data-game="mines" type="button">
+    <span class="tab-icon">☄️</span> Asteroid Field
+  </button>
+</nav>
+
+<main>
+
+  <!-- ===================== SPACEMAN (CRASH GAME) ===================== -->
+  <section id="game-spaceman" class="game-panel is-active" role="tabpanel" aria-labelledby="tab-spaceman">
+
+    <div class="game-stage">
+      <canvas id="spaceman-canvas"></canvas>
+
+      <div class="multiplier-readout">
+        <span class="mult-value" id="spaceman-mult">1.00<small>x</small></span>
+        <span class="mult-status" id="spaceman-status">Set a bet and launch when ready</span>
+      </div>
+
+      <div class="crash-flash" id="spaceman-flash" aria-hidden="true"></div>
+    </div>
+
+    <aside class="controls-panel">
+
+      <div class="control-group">
+        <label for="spaceman-bet">Bet</label>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="down" data-target="spaceman-bet" aria-label="Decrease bet">–</button>
+          <input type="number" id="spaceman-bet" min="1" max="1000000" step="1" value="10" inputmode="numeric">
+          <button type="button" class="step-btn" data-step="up" data-target="spaceman-bet" aria-label="Increase bet">+</button>
+        </div>
+        <div class="quick-bets" data-target="spaceman-bet">
+          <button type="button" data-bet="10">10</button>
+          <button type="button" data-bet="50">50</button>
+          <button type="button" data-bet="100">100</button>
+          <button type="button" data-bet="max">Max</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="spaceman-auto">Auto cash out at <span class="label-optional">(optional)</span></label>
+        <div class="auto-input">
+          <input type="number" id="spaceman-auto" min="1.01" step="0.01" placeholder="e.g. 2.00">
+          <span class="auto-suffix">x</span>
+        </div>
+      </div>
+
+      <button id="spaceman-action" class="primary-btn" type="button">Launch 🚀</button>
+
+      <p class="hint" id="spaceman-hint" role="alert"></p>
+
+      <div class="history-block">
+        <span class="history-label">Recent flights</span>
+        <div class="history-strip" id="spaceman-history"></div>
+      </div>
+
+    </aside>
+  </section>
+
+  <!-- ===================== ASTEROID FIELD (MINES GAME) ===================== -->
+  <section id="game-mines" class="game-panel" role="tabpanel" aria-labelledby="tab-mines" hidden>
+
+    <div class="game-stage mines-stage">
+      <div class="mines-grid" id="mines-grid" aria-label="Asteroid field grid"></div>
+      <div class="mines-readout">
+        <span class="mult-value" id="mines-mult">1.00<small>x</small></span>
+        <span class="mult-status" id="mines-status">Choose asteroids and start the scan</span>
+      </div>
+    </div>
+
+    <aside class="controls-panel">
+
+      <div class="control-group">
+        <label for="mines-bet">Bet</label>
+        <div class="stepper">
+          <button type="button" class="step-btn" data-step="down" data-target="mines-bet" aria-label="Decrease bet">–</button>
+          <input type="number" id="mines-bet" min="1" max="1000000" step="1" value="10" inputmode="numeric">
+          <button type="button" class="step-btn" data-step="up" data-target="mines-bet" aria-label="Increase bet">+</button>
+        </div>
+        <div class="quick-bets" data-target="mines-bet">
+          <button type="button" data-bet="10">10</button>
+          <button type="button" data-bet="50">50</button>
+          <button type="button" data-bet="100">100</button>
+          <button type="button" data-bet="max">Max</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="mines-count">Asteroids in field</label>
+        <select id="mines-count">
+          <option value="1">1 — lower risk</option>
+          <option value="3" selected>3 — balanced</option>
+          <option value="5">5 — risky</option>
+          <option value="10">10 — reckless</option>
+        </select>
+      </div>
+
+      <button id="mines-action" class="primary-btn" type="button">Start scan 🔭</button>
+
+      <div class="payout-preview" id="mines-preview" hidden>
+        <span>Cash out for</span>
+        <strong id="mines-preview-amount">0</strong>
+        <span>credits</span>
+      </div>
+
+      <p class="hint" id="mines-hint" role="alert"></p>
+
+      <div class="history-block">
+        <span class="history-label">Recent scans</span>
+        <div class="history-strip" id="mines-history"></div>
+      </div>
+
+    </aside>
+  </section>
+
+</main>
+
+<footer>
+  <p>Jikk Spaceman is a free-to-play credit simulator made for fun. No real currency is ever used, wagered, or paid out — credits carry no cash value and can't be redeemed or transferred.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
